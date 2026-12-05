@@ -95,3 +95,5 @@ You are required to create a comprehensive Markdown document devops-culture.md t
 - https://aws.amazon.com/devops/what-is-devops/
 
 Once you complete this task you will understand what DevOps actually means beyond tools and job titles - and that foundation will make every following task in this path make more sense.
+
+Referenced from: https://devopsdiary.site/beginner/01_devops_culture
