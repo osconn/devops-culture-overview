@@ -13,8 +13,10 @@
 5. [DevOps tools ecosystem](#5-devops-tools-ecosystem)
 6. [Common anti-patterns](#6-common-anti-patterns)
 7. [DevOps in practice today](#7-devops-in-practice-today)
-8. [Glossary](#glossary)
-9. [Bibliography](#bibliography)
+8. [Case study: Etsy](#9-case-study-devops-adoption-at-etsy)
+9. [Maturity assessment framework](#10-devops-maturity-assessment-framework)
+10. [Glossary](#glossary)
+11. [Bibliography](#bibliography)
 
 ---
 
@@ -309,6 +311,92 @@ Sensible safeguards for an agent are the same ones a pipeline needs: least-privi
 The ideas behind DevOps came from Lean, safety culture and related fields that predate today's tools [1, Part I], and DevOps outcomes have been achieved across very different technology stacks, including mainframes and embedded systems [1, Introduction].
 
 **Assessment:** a tool can be swapped; the questions remain. Is work flowing? Do we learn quickly when it goes wrong? Who owns the result?
+
+---
+
+## 8. Case study: DevOps adoption at Etsy
+
+The account below comes from *The DevOps Handbook*, which draws largely on talks and writing by Etsy's own engineers. It is a success story told in retrospect, not an independent evaluation.
+
+### 8.1 Starting point
+
+In 2009, deploying at Etsy was a source of stress and fear [1, ch. 12]. A layer called **Sprouter** sat between the PHP application and the Postgres database. New features usually needed database administrators to write stored procedures, so developers waited on another team [1, ch. 7]. A change to business logic could involve three layers, and almost every deployment caused a small outage [1, ch. 7].
+
+### 8.2 What changed
+
+| Area | Change |
+|---|---|
+| Leadership and priorities | From spring 2009, a new CTO invested heavily in site stability and had developers deploy their own code [1, ch. 7] |
+| Architecture | Business logic moved into the application and Sprouter was retired gradually over two years [1, ch. 7] |
+| Testing and CI | Thousands of automated tests ran on changes, split across machines to keep feedback fast [1, ch. 12] |
+| Deployment | A self-service tool, Deployinator, let engineers deploy, with a shared queue in chat [1, ch. 12] |
+| Telemetry | Developers added metrics as part of daily work, and deployments were marked on graphs [1, ch. 14] |
+
+### 8.3 Results
+
+- Deployments became routine, at 25 to 50 per day by 2011 [1, ch. 12].
+- New engineers could deploy to production on their first day [1, ch. 12].
+- Removing Sprouter reduced handoffs and improved deployment success, site stability and developer productivity [1, ch. 7].
+- Tracked production metrics passed 200,000 by 2011 and 800,000 by 2014 [1, ch. 14].
+
+### 8.4 Lessons (**Assessment**)
+
+- **Architecture and team boundaries matter.** Faster pipelines alone would not have removed the wait for another team.
+- **Speed and safety were built together.** Self-service deployment rested on tests and telemetry.
+- **Migration can be gradual.** The old component stayed in service while it was replaced.
+- **Do not copy the numbers.** Deployments per day reflect Etsy's product and context. A team should compare itself with its own past.
+
+---
+
+## 9. DevOps maturity assessment framework
+
+**Assessment:** this whole framework is a proposal written for this document. It has not been validated by research. It borrows the idea of rating several aspects across levels from the CNCF Platform Engineering Maturity Model, which uses five aspects and four levels [40], and uses DORA's metrics as outcome evidence [3].
+
+### 9.1 Levels
+
+| Level | Name | In short |
+|---|---|---|
+| 1 | Ad hoc | Manual and dependent on individuals |
+| 2 | Repeatable | Documented and partly automated |
+| 3 | Consistent | Automated and shared across the team |
+| 4 | Improving | Measured, reviewed and refined routinely |
+
+### 9.2 Dimensions and evidence
+
+| Dimension | 1: Ad hoc | 2: Repeatable | 3: Consistent | 4: Improving |
+|---|---|---|---|---|
+| **Culture and ownership** | Work is thrown between teams; blame after failures | Handoffs documented; some joint incident reviews | One team owns build and run; blameless reviews are normal | Review actions are completed and checked for effect |
+| **Flow and CI** | Long-lived branches; manual builds | Version control and automated build | Daily integration; broken builds fixed first | Batch size and delays are tracked and reduced |
+| **Testing** | Manual, late | Some automated tests | Automated tests gate every change | Escaped defects lead to new tests; slow or flaky tests are fixed |
+| **Delivery and deployment** | Hand-run, risky releases | Scripted deployment with a checklist | One pipeline with a rehearsed rollback | Progressive rollout with automated health checks |
+| **Infrastructure** | Servers configured by hand | Some scripts | Environments created from reviewed code | Drift is detected and environments are routinely rebuilt |
+| **Observability** | Users report faults | Basic monitoring and alerts | Metrics and logs tied to deployments | Alerts and dashboards are refined from incidents |
+| **Security** | Checked before release, if at all | Some scanning | Scanning, least privilege and secret management in the pipeline | Supply chain provenance verified; findings drive changes |
+| **Automation accountability** | No clear owner for scripts or agents | Owners named informally | Every automated action has an owner, logs and limited access | Permissions and failures are reviewed regularly |
+
+### 9.3 How to run an assessment
+
+1. **Pick one application or service.** Do not score a whole organisation at once.
+2. **Gather evidence** for each dimension, such as pipeline records, incident reviews and repository settings.
+3. **Score each dimension** at the highest level where that level and all below it are met.
+4. **Record the DORA metrics** alongside the scores as a baseline [3].
+5. **Choose one or two constraints** to improve, usually where a low score is hurting delivery.
+6. **Reassess** after three to six months.
+
+Keep the scores as a profile rather than averaging them, because an average can hide one serious weakness. Do not use them to rank teams; DORA gives the same caution about competing on its metrics [3].
+
+### 9.4 Recording template
+
+| Dimension | Level (1–4) | Evidence | Next action | Owner | Review date |
+|---|---|---|---|---|---|
+| Culture and ownership | | | | | |
+| Flow and CI | | | | | |
+| Testing | | | | | |
+| Delivery and deployment | | | | | |
+| Infrastructure | | | | | |
+| Observability | | | | | |
+| Security | | | | | |
+| Automation accountability | | | | | |
 
 ---
 
