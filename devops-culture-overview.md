@@ -374,30 +374,6 @@ In 2009, deploying at Etsy was a source of stress and fear [1, ch. 12]. A layer 
 | **Security** | Checked before release, if at all | Some scanning | Scanning, least privilege and secret management in the pipeline | Supply chain provenance verified; findings drive changes |
 | **Automation accountability** | No clear owner for scripts or agents | Owners named informally | Every automated action has an owner, logs and limited access | Permissions and failures are reviewed regularly |
 
-### 9.3 How to run an assessment
-
-1. **Pick one application or service.** Do not score a whole organisation at once.
-2. **Gather evidence** for each dimension, such as pipeline records, incident reviews and repository settings.
-3. **Score each dimension** at the highest level where that level and all below it are met.
-4. **Record the DORA metrics** alongside the scores as a baseline [3].
-5. **Choose one or two constraints** to improve, usually where a low score is hurting delivery.
-6. **Reassess** after three to six months.
-
-Keep the scores as a profile rather than averaging them, because an average can hide one serious weakness. Do not use them to rank teams; DORA gives the same caution about competing on its metrics [3].
-
-### 9.4 Recording template
-
-| Dimension | Level (1–4) | Evidence | Next action | Owner | Review date |
-|---|---|---|---|---|---|
-| Culture and ownership | | | | | |
-| Flow and CI | | | | | |
-| Testing | | | | | |
-| Delivery and deployment | | | | | |
-| Infrastructure | | | | | |
-| Observability | | | | | |
-| Security | | | | | |
-| Automation accountability | | | | | |
-
 ---
 
 ## Glossary
