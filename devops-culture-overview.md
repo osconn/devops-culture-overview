@@ -13,9 +13,8 @@
 5. [DevOps tools ecosystem](#5-devops-tools-ecosystem)
 6. [Common anti-patterns](#6-common-anti-patterns)
 7. [DevOps in practice today](#7-devops-in-practice-today)
-8. [Automate and Verify](#8-automate-and-verify)
-9. [Glossary](#glossary)
-10. [Bibliography](#bibliography)
+8. [Glossary](#glossary)
+9. [Bibliography](#bibliography)
 
 ---
 
