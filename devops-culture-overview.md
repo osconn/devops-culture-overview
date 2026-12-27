@@ -89,11 +89,9 @@ Agile favours frequent delivery of working software and small, motivated teams, 
 
 *The DevOps Handbook* organises its principles as the **Three Ways** [1, chs. 2–4], which also structure the learning of the protagonist in *The Phoenix Project* [2, ch. 7]:
 
-1. **Flow:** speed work from Development through Operations to the customer by making it visible, shrinking batches and building in quality.
+1. **Flow or Systems Thinking:** understand the flow of work from left (development) to right (operations), always seek to increase the speed of this flow, never unconsciously pass known defects downstream, and never jeopardize global achievement for local improvements.
 2. **Feedback:** send fast, constant feedback from right to left so problems are caught and fixed early.
-3. **Continual learning and experimentation:** build a high-trust culture that learns from both success and failure.
-
-The five principles below are the ones this task asks for.
+3. **Continual learning and experimentation:** build a high-trust culture that learns from continual experimentation, taking risks and failing, and understands that repetition and practice is the prerequisite to mastery.
 
 ### 2.1 Collaboration and shared responsibility
 
