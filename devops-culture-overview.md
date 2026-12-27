@@ -313,28 +313,6 @@ The ideas behind DevOps came from Lean, safety culture and related fields that p
 
 ---
 
-## 8. Automate and Verify
-
-### What can be automated?
-
-- **Formatting:** a Markdown linter run on each commit.
-- **Link checking:** a link checker run in the pipeline and on a schedule, because links that work today can break later.
-- **Delivery metrics:** once there is a pipeline, record the commit time, deployment time, outcome and any follow-up fix for each deployment. These records support deployment frequency and change lead time directly. Recovery time, change fail rate and rework rate also need deployments to be linked to failures or incidents, which needs a consistent human labelling rule.
-
-### How is the result verified?
-
-- Factual statements carry a numbered source. Interpretation is marked **Assessment**.
-- This document was drafted with an AI assistant. The assistant checked claims against the two supplied books, project documentation and web pages. Some web sources were checked through search excerpts or page summaries rather than a full reading.
-- Before publishing, the author should open each cited source and confirm that it says what the sentence claims, starting with the statistics in sections 1.4 and 7.2.
-- A link checker shows only that a page exists, not that it supports a claim.
-- Tool descriptions and research findings change, so recheck them when the document is reused.
-
-### What must stay under human control?
-
-The conclusions. Tools can gather, summarise, lint and count, but the author decides what to believe, which trade-offs to accept and what to publish, and is accountable for it. In particular, every paragraph marked **Assessment** should be kept only if the author agrees with it and can defend it.
-
----
-
 ## Glossary
 
 Definitions are short working summaries. A number points to the source for the concept; entries without one are general vocabulary written for this document.
